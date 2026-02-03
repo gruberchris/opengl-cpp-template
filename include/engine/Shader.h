@@ -20,7 +20,7 @@ public:
     Shader& operator=(Shader&& other) noexcept;
 
     void Use() const;
-    GLuint GetID() const { return m_program; }
+    [[nodiscard]] GLuint GetID() const { return m_program; }
 
     // Uniform setters
     void SetBool(const std::string& name, bool value) const;

@@ -19,11 +19,11 @@ public:
     Texture& operator=(Texture&& other) noexcept;
 
     void Bind(unsigned int slot = 0) const;
-    void Unbind() const;
+    static void Unbind();
 
-    GLuint GetID() const { return m_texture; }
-    int GetWidth() const { return m_width; }
-    int GetHeight() const { return m_height; }
+    [[nodiscard]] GLuint GetID() const { return m_texture; }
+    [[nodiscard]] int GetWidth() const { return m_width; }
+    [[nodiscard]] int GetHeight() const { return m_height; }
 
 private:
     GLuint m_texture;

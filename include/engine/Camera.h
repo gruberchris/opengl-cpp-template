@@ -24,14 +24,14 @@ public:
     void LookAt(const glm::vec3& target, const glm::vec3& up = glm::vec3(0.0f, 1.0f, 0.0f));
 
     // Matrices
-    glm::mat4 GetViewMatrix() const;
-    glm::mat4 GetProjectionMatrix() const { return m_projection; }
-    
+    [[nodiscard]] glm::mat4 GetViewMatrix() const;
+    [[nodiscard]] glm::mat4 GetProjectionMatrix() const { return m_projection; }
+
     // Getters
-    glm::vec3 GetPosition() const { return m_position; }
-    glm::vec3 GetFront() const { return m_front; }
-    glm::vec3 GetUp() const { return m_up; }
-    glm::vec3 GetRight() const { return m_right; }
+    [[nodiscard]] glm::vec3 GetPosition() const { return m_position; }
+    [[nodiscard]] glm::vec3 GetFront() const { return m_front; }
+    [[nodiscard]] glm::vec3 GetUp() const { return m_up; }
+    [[nodiscard]] glm::vec3 GetRight() const { return m_right; }
 
     // Update aspect ratio (useful for window resize)
     void UpdateAspectRatio(float aspectRatio);

@@ -4,11 +4,11 @@
 #include <iostream>
 
 Shader::Shader(const std::string& vertexPath, const std::string& fragmentPath) : m_program(0) {
-    std::string vertexCode = ReadFile(vertexPath);
-    std::string fragmentCode = ReadFile(fragmentPath);
+    const std::string vertexCode = ReadFile(vertexPath);
+    const std::string fragmentCode = ReadFile(fragmentPath);
 
-    GLuint vertex = CompileShader(vertexCode, GL_VERTEX_SHADER);
-    GLuint fragment = CompileShader(fragmentCode, GL_FRAGMENT_SHADER);
+    const GLuint vertex = CompileShader(vertexCode, GL_VERTEX_SHADER);
+    const GLuint fragment = CompileShader(fragmentCode, GL_FRAGMENT_SHADER);
 
     // Link program
     m_program = glCreateProgram();
@@ -47,15 +47,15 @@ void Shader::Use() const {
     glUseProgram(m_program);
 }
 
-void Shader::SetBool(const std::string& name, bool value) const {
+void Shader::SetBool(const std::string& name, const bool value) const {
     glUniform1i(glGetUniformLocation(m_program, name.c_str()), static_cast<int>(value));
 }
 
-void Shader::SetInt(const std::string& name, int value) const {
+void Shader::SetInt(const std::string& name, const int value) const {
     glUniform1i(glGetUniformLocation(m_program, name.c_str()), value);
 }
 
-void Shader::SetFloat(const std::string& name, float value) const {
+void Shader::SetFloat(const std::string& name, const float value) const {
     glUniform1f(glGetUniformLocation(m_program, name.c_str()), value);
 }
 
@@ -83,8 +83,8 @@ std::string Shader::ReadFile(const std::string& filepath) {
     return buffer.str();
 }
 
-GLuint Shader::CompileShader(const std::string& source, GLenum type) {
-    GLuint shader = glCreateShader(type);
+GLuint Shader::CompileShader(const std::string& source, const GLenum type) {
+    const GLuint shader = glCreateShader(type);
     const char* src = source.c_str();
     glShaderSource(shader, 1, &src, nullptr);
     glCompileShader(shader);
@@ -92,7 +92,7 @@ GLuint Shader::CompileShader(const std::string& source, GLenum type) {
     return shader;
 }
 
-void Shader::CheckCompileErrors(GLuint shader, GLenum type) {
+void Shader::CheckCompileErrors(const GLuint shader, const GLenum type) {
     GLint success;
     GLchar infoLog[1024];
     glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
@@ -104,7 +104,7 @@ void Shader::CheckCompileErrors(GLuint shader, GLenum type) {
     }
 }
 
-void Shader::CheckLinkErrors(GLuint program) {
+void Shader::CheckLinkErrors(const GLuint program) {
     GLint success;
     GLchar infoLog[1024];
     glGetProgramiv(program, GL_LINK_STATUS, &success);
