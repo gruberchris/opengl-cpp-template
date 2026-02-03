@@ -1,19 +1,19 @@
 # OpenGL C++ Template
 
-A modern C++17 template repository for creating OpenGL games and applications. Supports 2D, 2.5D, and 3D graphics with a clean RAII-based architecture.
+A production-ready C++17 template for OpenGL game development. Designed for 2D, 2.5D, and 3D projects with modern RAII resource management and clean architecture.
 
 ![OpenGL Version](https://img.shields.io/badge/OpenGL-3.3%2B-blue)
 ![C++ Standard](https://img.shields.io/badge/C%2B%2B-17-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-## ✨ Features
+## Features
 
-- **Modern C++17** with RAII resource management
-- **Cross-platform** (Linux, Windows, macOS)
-- **CMake** build system
-- **Versatile**: Perfect for 2D, 2.5D, or 3D games
-- **Batteries Included**: GLFW, GLM, GLAD, STB_image
-- **Demo Application**: Rotating colored 3D cube
+- **Modern C++17** with automatic resource cleanup (RAII)
+- **Cross-platform**: Linux, Windows, macOS
+- **CMake build system** with minimal configuration
+- **Versatile**: Supports 2D, 2.5D, and 3D graphics
+- **Core libraries included**: GLFW (windowing), GLM (math), GLAD (loader), STB_image (textures)
+- **Working demo**: Rotating colored 3D cube with game loop
 
 ## 🎯 The "Killer Feature": RAII (Resource Acquisition Is Initialization)
 
@@ -57,34 +57,34 @@ This template demonstrates clean separation of concerns:
 
 All classes follow RAII principles - they acquire resources in constructors and release them in destructors.
 
-## 🚀 Quick Start
+## Quick Start
 
-### Prerequisites
+### Dependencies
 
-- **C++17 compatible compiler** (GCC 7+, Clang 5+, MSVC 2017+)
-- **CMake 3.15** or later
-- **OpenGL 3.3** or later support
+**Required:**
+- C++17 compiler (GCC 7+, Clang 5+, MSVC 2017+)
+- CMake 3.15+
+- OpenGL 3.3+ support
 
-####  Linux (Ubuntu/Debian)
+**Install system packages:**
+
 ```bash
-sudo apt-get install build-essential cmake libxrandr-dev libxinerama-dev \\
+# Linux (Ubuntu/Debian)
+sudo apt-get install build-essential cmake libxrandr-dev libxinerama-dev \
     libxcursor-dev libxi-dev libxext-dev libgl1-mesa-dev
-```
 
-#### macOS
-```bash
+# macOS
 brew install cmake
-# OpenGL comes pre-installed
+
+# Windows
+# Install Visual Studio 2019+ with C++ Desktop Development
+# Install CMake from cmake.org
 ```
 
-#### Windows
-- Install [Visual Studio 2019+](https://visualstudio.microsoft.com/) with C++ Desktop Development
-- Install [CMake](https://cmake.org/download/)
-
-### Build Instructions
+### Building
 
 ```bash
-# Clone with submodules
+# Clone with submodules (important!)
 git clone --recursive https://github.com/yourusername/OpenGL-CPP-Template.git
 cd OpenGL-CPP-Template
 
@@ -93,152 +93,102 @@ mkdir build && cd build
 cmake ..
 cmake --build .
 
-# Run the demo
-./demo  # Linux/macOS
-.\\demo.exe  # Windows
+# Run demo
+./demo        # Linux/macOS
+demo.exe      # Windows
 ```
 
-## 🎮 Using the Demo
-
-**Controls:**
+**Demo Controls:**
 - `CTRL+Q` or `ESC`: Quit
-- Close window: Also quits
-- Window resizing: Automatically updates viewport and projection
+- Window resize: Automatically adjusts viewport
 
-The demo renders a rotating cube with each face colored differently, demonstrating 3D transforms and camera matrices.
-
-## 🎨 Using This Template for Your Projects
+## Using This Template
 
 ### For 3D Games
-
-The default configuration is perfect - use the perspective camera:
-
+Use the default perspective camera setup:
 ```cpp
 Camera camera(45.0f, aspectRatio, 0.1f, 100.0f);
 camera.SetPosition(glm::vec3(0, 2, 5));
+Mesh cube = Mesh::CreateCube();
 ```
 
 ### For 2D Games
-
 Switch to orthographic projection:
-
 ```cpp
 Camera camera;
-camera.SetOrthographic(-10.0f, 10.0f, -7.5f, 7.5f);  // Left, Right, Bottom, Top
-Mesh sprite = Mesh::CreateQuad();  // 2D quad instead of 3D cube
+camera.SetOrthographic(-10.0f, 10.0f, -7.5f, 7.5f);  // left, right, bottom, top
+Mesh sprite = Mesh::CreateQuad();
+Texture tex("assets/textures/sprite.png");
 ```
-
-For sprite rendering, you'll want to:
-1. Use the `Texture` class to load sprite images
-2. Create quads with `Mesh::CreateQuad()`
-3. Use orthographic camera projection
-4. Position sprites with 2D transforms
 
 ### For 2.5D Games
-
-Use orthographic camera with 3D meshes:
-
+Orthographic camera + 3D meshes:
 ```cpp
 camera.SetOrthographic(-10.0f, 10.0f, -7.5f, 7.5f);
-// But still use 3D models and depth testing
-glEnable(GL_DEPTH_TEST);
+glEnable(GL_DEPTH_TEST);  // Still use depth testing
+Mesh cube = Mesh::CreateCube();
 ```
 
-## 📚 Project Structure
+## Project Structure
 
 ```
 OpenGL-CPP-Template/
 ├── CMakeLists.txt          # Build configuration
-├── src/
+├── src/                    # Source files
 │   ├── main.cpp            # Entry point & game loop
-│   ├── Shader.cpp          # Shader RAII wrapper
-│   ├── Mesh.cpp            # Mesh RAII wrapper  
-│   ├── Texture.cpp         # Texture RAII wrapper
-│   └── Camera.cpp          # Camera management
-├── include/engine/
+│   ├── Shader.cpp          # Shader management (RAII)
+│   ├── Mesh.cpp            # VAO/VBO/EBO wrapper (RAII)
+│   ├── Texture.cpp         # Texture loading (RAII)
+│   └── Camera.cpp          # Camera matrices
+├── include/engine/         # Public headers
 │   ├── Shader.h
 │   ├── Mesh.h
 │   ├── Texture.h
 │   └── Camera.h
-├── shaders/
-│   ├── basic.vert          # Vertex shader
-│   └── basic.frag          # Fragment shader
-├── assets/textures/        # Texture files
-├── external/               # Dependencies (submodules)
-│   ├── glfw/               # Windowing library
-│   ├── glm/                # Math library
-│   ├── glad/               # OpenGL loader
-│   └── stb/                # Image loading (STB_image)
-└── examples/               # Future example projects
+├── shaders/                # GLSL shaders
+│   ├── basic.vert
+│   └── basic.frag
+├── assets/textures/        # Texture files (create as needed)
+├── scripts/                # Build scripts
+│   └── build-deps.sh       # Dependency checker
+└── external/               # Dependencies (git submodules)
+    ├── glfw/               # Windowing (submodule)
+    ├── glm/                # Math library (submodule)
+    ├── glad/               # OpenGL loader
+    └── stb/                # STB_image header
 ```
 
-## 🛠️ Extending the Template
+## Extending the Template
 
-### Adding a New Class
+**Add a new class:**
+1. Create `include/engine/YourClass.h` and `src/YourClass.cpp`
+2. Add to `CMakeLists.txt`: `add_library(engine STATIC ... src/YourClass.cpp)`
 
-1. Create header in `include/engine/YourClass.h`
-2. Create implementation in `src/YourClass.cpp`
-3. Add to `CMakeLists.txt` in the `engine` library:
-   ```cmake
-   add_library(engine STATIC
-       ...
-       src/YourClass.cpp
-   )
-   ```
+**Add shaders:**
+Place in `shaders/`, load with: `Shader s("shaders/custom.vert", "shaders/custom.frag");`
 
-### Adding New Shaders
+**Add textures:**
+Place in `assets/textures/`, load with: `Texture t("assets/textures/sprite.png");`
 
-1. Create `.vert`/`.frag` files in `shaders/`
-2. Load them: `Shader myShader("shaders/custom.vert", "shaders/custom.frag");`
+## Common Issues
 
-### Adding Textures
+**GLFW fails to initialize:** Install OpenGL drivers (`mesa-utils` on Linux)
 
-1. Place image files in `assets/textures/`
-2. Load them: `Texture myTexture("assets/textures/sprite.png");`
-3. Use in shader:
-   ```cpp
-   myTexture.Bind(0);  // Bind to texture unit 0
-   shader.SetInt("textureSampler", 0);
-   ```
+**Missing submodules:** Run `git submodule update --init --recursive`
 
-## 🐛 Common Issues
+**Shader not found:** Ensure you run the executable from the project root directory
 
-### "GLFW: Failed to initialize"
-- Ensure you have proper OpenGL drivers installed
-- On Linux, you may need: `sudo apt-get install mesa-utils`
+## Learn More
 
-### Linker errors about OpenGL
-- **Linux**: Install `libgl1-mesa-dev`
-- **Windows**: Ensure you're using the correct Visual Studio generator
-- **macOS**: Link OpenGL framework (already configured in CMakeLists.txt)
+- [LearnOpenGL.com](https://learnopengl.com/) - Modern OpenGL tutorial
+- [OpenGL Wiki](https://www.khronos.org/opengl/wiki/) - Official reference
+- [GLFW Docs](https://www.glfw.org/documentation.html) - Window management
+- [GLM Manual](https://github.com/g-truc/glm/blob/master/manual.md) - Math library
 
-### Shader compilation errors
-- Check that shader files exist in `shaders/` directory
-- Ensure `shaders/` is copied to build directory (CMake handles this)
+## License
 
-## 📖 Learning Resources
-
-- [LearnOpenGL](https://learnopengl.com/) - Excellent modern OpenGL tutorial
-- [OpenGL Reference](https://www.khronos.org/opengl/wiki/) - Official documentation
-- [GLM Documentation](https://github.com/g-truc/glm/blob/master/manual.md) - Math library
-- [GLFW Documentation](https://www.glfw.org/documentation.html) - Window management
-
-## 🤝 Contributing
-
-This is a template repository - fork it and make it your own! If you create something cool, feel free to share it.
-
-## 📄 License
-
-MIT License - See [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- **GLFW** - Window and input management
-- **GLM** - OpenGL Mathematics library
-- **GLAD** - OpenGL function loader
-- **STB** - Sean Barrett's single-file libraries
-- **LearnOpenGL.com** - Inspiration for code organization
+MIT License - See [LICENSE](LICENSE) file.
 
 ---
 
-**Ready to create your next game?** Fork this template and start building! 🎮✨
+**Ready to build your game?** Click "Use this template" on GitHub to get started! 🎮
