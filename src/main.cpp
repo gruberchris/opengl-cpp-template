@@ -11,8 +11,8 @@
 #include <memory>
 
 // Window settings
-const unsigned int SCR_WIDTH = 1024;
-const unsigned int SCR_HEIGHT = 768;
+constexpr unsigned int SCR_WIDTH = 1024;
+constexpr unsigned int SCR_HEIGHT = 768;
 
 // Camera
 std::unique_ptr<Camera> camera;
@@ -52,7 +52,7 @@ int main() {
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
     // Load OpenGL function pointers with GLAD
-    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
+    if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress))) {
         std::cerr << "Failed to initialize GLAD" << std::endl;
         return -1;
     }
@@ -66,8 +66,8 @@ int main() {
 
     // Create shader program and mesh in a scope to ensure cleanup before glfwTerminate
     {
-        Shader shader("shaders/basic.vert", "shaders/basic.frag");
-        Mesh cube = Mesh::CreateCube();
+        const Shader shader("shaders/basic.vert", "shaders/basic.frag");
+        const Mesh cube = Mesh::CreateCube();
 
         // Create camera
         camera = std::make_unique<Camera>(45.0f, static_cast<float>(SCR_WIDTH) / static_cast<float>(SCR_HEIGHT), 0.1f, 100.0f);
@@ -82,7 +82,7 @@ int main() {
         // Game loop
         while (!glfwWindowShouldClose(window)) {
             // Calculate delta time
-            float currentFrame = static_cast<float>(glfwGetTime());
+            const auto currentFrame = static_cast<float>(glfwGetTime());
             deltaTime = currentFrame - lastFrame;
             lastFrame = currentFrame;
 
@@ -97,7 +97,7 @@ int main() {
             shader.Use();
 
             // Create transformations
-            glm::mat4 model = glm::mat4(1.0f);
+            auto model = glm::mat4(1.0f);
             model = glm::rotate(model, currentFrame * glm::radians(50.0f), glm::vec3(0.5f, 1.0f, 0.0f));
 
             glm::mat4 view = camera->GetViewMatrix();
@@ -127,7 +127,7 @@ int main() {
     return 0;
 }
 
-void framebuffer_size_callback(GLFWwindow* /*window*/, int width, int height) {
+void framebuffer_size_callback(GLFWwindow* /*window*/, const int width, const int height) {
     glViewport(0, 0, width, height);
     if (camera) {
         camera->UpdateAspectRatio(static_cast<float>(width) / static_cast<float>(height));

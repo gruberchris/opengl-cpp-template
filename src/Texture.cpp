@@ -48,7 +48,7 @@ void Texture::Bind(unsigned int slot) const {
     glBindTexture(GL_TEXTURE_2D, m_texture);
 }
 
-void Texture::Unbind() const {
+void Texture::Unbind() {
     glBindTexture(GL_TEXTURE_2D, 0);
 }
 
@@ -73,7 +73,7 @@ void Texture::LoadFromFile(const std::string& path) {
     glGenTextures(1, &m_texture);
     glBindTexture(GL_TEXTURE_2D, m_texture);
 
-    glTexImage2D(GL_TEXTURE_2D, 0, format, m_width, m_height, 0, format, GL_UNSIGNED_BYTE, data);
+    glTexImage2D(GL_TEXTURE_2D, 0, static_cast<GLint>(format), m_width, m_height, 0, format, GL_UNSIGNED_BYTE, data);
     glGenerateMipmap(GL_TEXTURE_2D);
 
     // Set texture parameters
