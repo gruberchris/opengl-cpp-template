@@ -15,7 +15,7 @@ A production-ready C++17 template for OpenGL game development. Designed for 2D, 
 - **Core libraries included**: GLFW (windowing), GLM (math), GLAD (loader), STB_image (textures)
 - **Working demo**: Rotating colored 3D cube with game loop
 
-## 🎯 The "Killer Feature": RAII (Resource Acquisition Is Initialization)
+## 🎯 RAII (Resource Acquisition Is Initialization)
 
 In C, managing OpenGL resources is manual and error-prone:
 
@@ -44,7 +44,7 @@ public:
 };
 ```
 
-**This single feature prevents 90% of memory leaks** that appear late in complex projects. When a `Texture` object goes out of scope, its destructor is called automatically, cleaning up GPU resources.
+**This prevents many memory leaks** that appear late in C++ projects. When a `Texture` object goes out of scope, its destructor is called automatically, cleaning up GPU resources.
 
 ## 📁 Code Organization Through Encapsulation
 
