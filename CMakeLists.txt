@@ -1,16 +1,20 @@
-cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.16)
 project(OpenGLTemplate VERSION 1.0 LANGUAGES C CXX)
+
+if(APPLE)
+    message(FATAL_ERROR "macOS is not supported: Apple caps OpenGL at 4.1 and this template targets OpenGL 4.6. Use Windows or Linux.")
+endif()
 
 # Set C++17 standard
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Compiler warnings
+# Compiler warnings (applied to our targets only, not third-party code)
 if(MSVC)
-    add_compile_options(/W4 /WX)
+    set(PROJECT_WARNING_FLAGS /W4)
 else()
-    add_compile_options(-Wall -Wextra -Wpedantic)
+    set(PROJECT_WARNING_FLAGS -Wall -Wextra -Wpedantic)
 endif()
 
 # GLFW options (disable extras we don't need)
@@ -18,8 +22,11 @@ set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(GLFW_INSTALL OFF CACHE BOOL "" FORCE)
-set(GLFW_BUILD_WAYLAND OFF CACHE BOOL "" FORCE)
-set(GLFW_BUILD_X11 ON CACHE BOOL "" FORCE)
+if(UNIX)
+    # Build both backends; GLFW selects at runtime (override with GLFW_PLATFORM env var)
+    set(GLFW_BUILD_WAYLAND ON CACHE BOOL "" FORCE)
+    set(GLFW_BUILD_X11 ON CACHE BOOL "" FORCE)
+endif()
 
 # Add subdirectories for dependencies
 add_subdirectory(external/glfw)
@@ -59,12 +66,15 @@ target_link_libraries(engine PUBLIC
     stb
 )
 
+target_compile_options(engine PRIVATE ${PROJECT_WARNING_FLAGS})
+
 # Main executable
 add_executable(demo
     src/main.cpp
 )
 
 target_link_libraries(demo PRIVATE engine)
+target_compile_options(demo PRIVATE ${PROJECT_WARNING_FLAGS})
 
 # Copy shaders to build directory
 file(COPY ${CMAKE_SOURCE_DIR}/shaders DESTINATION ${CMAKE_BINARY_DIR})
@@ -73,11 +83,8 @@ file(COPY ${CMAKE_SOURCE_DIR}/shaders DESTINATION ${CMAKE_BINARY_DIR})
 if(WIN32)
     # Windows: No special flags needed
     set_property(TARGET demo PROPERTY WIN32_EXECUTABLE FALSE)
-elseif(APPLE)
-    # macOS: Link frameworks
-    target_link_libraries(demo PRIVATE "-framework OpenGL" "-framework Cocoa" "-framework IOKit" "-framework CoreVideo")
 else()
-    # Linux: Link OpenGL and X11
+    # Linux: Link OpenGL
     find_package(OpenGL REQUIRED)
     target_link_libraries(demo PRIVATE OpenGL::GL ${CMAKE_DL_LIBS})
 endif()
