@@ -2,18 +2,22 @@
 
 A production-ready C++17 template for OpenGL game development. Designed for 2D, 2.5D, and 3D projects with modern RAII resource management and clean architecture.
 
-![OpenGL Version](https://img.shields.io/badge/OpenGL-3.3%2B-blue)
+![OpenGL Version](https://img.shields.io/badge/OpenGL-4.6-blue)
 ![C++ Standard](https://img.shields.io/badge/C%2B%2B-17-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 ## Features
 
 - **Modern C++17** with automatic resource cleanup (RAII)
-- **Cross-platform**: Linux, Windows, macOS
+- **Cross-platform**: Windows and Linux (X11 and Wayland, selected at runtime)
+- **OpenGL 4.6 core profile** — the latest OpenGL version
 - **CMake build system** with minimal configuration
 - **Versatile**: Supports 2D, 2.5D, and 3D graphics
 - **Core libraries included**: GLFW (windowing), GLM (math), GLAD (loader), STB_image (textures)
+- **CI included**: A GitHub Actions workflow builds Windows and Linux automatically — it carries over into projects minted from this template
 - **Working demo**: Rotating colored 3D cube with game loop
+
+> **Note:** macOS is not supported. Apple caps OpenGL at 4.1 (deprecated since macOS 10.14), and this template targets OpenGL 4.6. The build fails at configure time on macOS with a clear error.
 
 ## 🎯 RAII (Resource Acquisition Is Initialization)
 
@@ -62,19 +66,16 @@ All classes follow RAII principles - they acquire resources in constructors and 
 ### Dependencies
 
 **Required:**
-- C++17 compiler (GCC 7+, Clang 5+, MSVC 2017+)
-- CMake 3.15+
-- OpenGL 3.3+ support
+- C++17 compiler (GCC 7+, Clang 5+, MSVC 2019+)
+- CMake 3.16+
+- A GPU driver with OpenGL 4.6 core profile support (Mesa 20+, NVIDIA 418+, or any recent Windows driver)
 
 **Install system packages:**
 
 ```bash
-# Linux (Ubuntu/Debian)
-sudo apt-get install build-essential cmake libxrandr-dev libxinerama-dev \
-    libxcursor-dev libxi-dev libxext-dev libgl1-mesa-dev
-
-# macOS
-brew install cmake
+# Linux (Ubuntu/Debian) — X11 and Wayland backends
+sudo apt-get install build-essential cmake xorg-dev libwayland-dev \
+    libxkbcommon-dev libgl1-mesa-dev
 
 # Windows
 # Install Visual Studio 2019+ with C++ Desktop Development
@@ -93,9 +94,9 @@ mkdir build && cd build
 cmake ..
 cmake --build .
 
-# Run demo
-./demo        # Linux/macOS
-demo.exe      # Windows
+# Run demo (from the build directory — shaders are copied there)
+./demo                # Linux
+.\Debug\demo.exe      # Windows (or .\Release\demo.exe)
 ```
 
 **Demo Controls:**
@@ -148,13 +149,13 @@ OpenGL-CPP-Template/
 ├── shaders/                # GLSL shaders
 │   ├── basic.vert
 │   └── basic.frag
-├── assets/textures/        # Texture files (create as needed)
+├── .github/workflows/      # CI (Windows + Linux builds)
 ├── scripts/                # Build scripts
-│   └── build-deps.sh       # Dependency checker
+│   └── build-deps.sh       # Linux dependency checker
 └── external/               # Dependencies (git submodules)
-    ├── glfw/               # Windowing (submodule)
+    ├── glfw/               # Windowing (submodule, 3.5.1)
     ├── glm/                # Math library (submodule)
-    ├── glad/               # OpenGL loader
+    ├── glad/               # OpenGL 4.6 core loader (generated, vendored)
     └── stb/                # STB_image header
 ```
 
@@ -168,15 +169,23 @@ OpenGL-CPP-Template/
 Place in `shaders/`, load with: `Shader s("shaders/custom.vert", "shaders/custom.frag");`
 
 **Add textures:**
-Place in `assets/textures/`, load with: `Texture t("assets/textures/sprite.png");`
+Create an assets directory (e.g. `assets/textures/`), copy it to the build directory in `CMakeLists.txt` the same way `shaders/` is copied, then load with: `Texture t("assets/textures/sprite.png");`
+
+**Regenerate the GLAD loader** (e.g. to add extensions):
+
+```bash
+uvx --from glad2 glad --api 'gl:core=4.6' --extensions '' --out-path external/glad --reproducible c
+```
 
 ## Common Issues
 
 **GLFW fails to initialize:** Install OpenGL drivers (`mesa-utils` on Linux)
 
+**Window creation fails:** Your GPU/driver must support OpenGL 4.6 core profile — check with `glxinfo | grep "core profile version"` on Linux
+
 **Missing submodules:** Run `git submodule update --init --recursive`
 
-**Shader not found:** Ensure you run the executable from the project root directory
+**Shader not found:** Run the executable from the build directory — shaders are copied there at configure time
 
 ## Learn More
 
