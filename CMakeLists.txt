@@ -27,8 +27,8 @@ add_subdirectory(external/glm)
 
 # GLAD library
 add_library(glad STATIC
-    external/glad/src/glad.c
-    external/glad/include/glad/glad.h
+    external/glad/src/gl.c
+    external/glad/include/glad/gl.h
 )
 target_include_directories(glad PUBLIC external/glad/include)
 

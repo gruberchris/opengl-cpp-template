@@ -1,4 +1,4 @@
-#include <glad/glad.h>
+#include <glad/gl.h>
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
@@ -52,12 +52,15 @@ int main() {
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
     // Load OpenGL function pointers with GLAD
-    if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress))) {
+    const int gladVersion = gladLoadGL(glfwGetProcAddress);
+    if (gladVersion == 0) {
         std::cerr << "Failed to initialize GLAD" << std::endl;
+        glfwTerminate();
         return -1;
     }
 
     // Print OpenGL version
+    std::cout << "Loaded OpenGL " << GLAD_VERSION_MAJOR(gladVersion) << "." << GLAD_VERSION_MINOR(gladVersion) << " via GLAD" << std::endl;
     std::cout << "OpenGL Version: " << glGetString(GL_VERSION) << std::endl;
     std::cout << "Renderer: " << glGetString(GL_RENDERER) << std::endl;
 
