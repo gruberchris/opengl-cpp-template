@@ -18,7 +18,10 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y xorg-dev libwayland-dev libxkbcommon-dev libgl1-mesa-dev
+          # gcc-14 is the minimum GCC with -std=c++26 support
+          sudo apt-get install -y xorg-dev libwayland-dev libxkbcommon-dev libgl1-mesa-dev gcc-14 g++-14
+          echo "CC=gcc-14" >> "$GITHUB_ENV"
+          echo "CXX=g++-14" >> "$GITHUB_ENV"
 
       - name: Configure
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release

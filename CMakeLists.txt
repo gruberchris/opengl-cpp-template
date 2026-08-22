@@ -1,13 +1,20 @@
-cmake_minimum_required(VERSION 3.16)
+# 3.25 is required for C++26 (cxx_std_26) support
+cmake_minimum_required(VERSION 3.25)
 project(OpenGLTemplate VERSION 1.0 LANGUAGES C CXX)
 
 if(APPLE)
     message(FATAL_ERROR "macOS is not supported: Apple caps OpenGL at 4.1 and this template targets OpenGL 4.6. Use Windows or Linux.")
 endif()
 
-# Set C++17 standard
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
+# Set C++26 standard
+if(MSVC)
+    # MSVC has no /std:c++26 mode yet, so CMake cannot request C++26 from it.
+    # /std:c++latest enables MSVC's C++26 features as they land.
+    set(PROJECT_CXX_STANDARD_FLAG /std:c++latest)
+else()
+    set(CMAKE_CXX_STANDARD 26)
+    set(CMAKE_CXX_STANDARD_REQUIRED ON)
+endif()
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Compiler warnings (applied to our targets only, not third-party code)
@@ -66,6 +73,8 @@ target_link_libraries(engine PUBLIC
     stb
 )
 
+# PUBLIC so executables linking engine also compile with the right standard on MSVC
+target_compile_options(engine PUBLIC ${PROJECT_CXX_STANDARD_FLAG})
 target_compile_options(engine PRIVATE ${PROJECT_WARNING_FLAGS})
 
 # Main executable
