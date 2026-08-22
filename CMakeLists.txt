@@ -1,12 +1,13 @@
-cmake_minimum_required(VERSION 3.16)
+# 3.25 is required for C++26 (cxx_std_26) support
+cmake_minimum_required(VERSION 3.25)
 project(OpenGLTemplate VERSION 1.0 LANGUAGES C CXX)
 
 if(APPLE)
     message(FATAL_ERROR "macOS is not supported: Apple caps OpenGL at 4.1 and this template targets OpenGL 4.6. Use Windows or Linux.")
 endif()
 
-# Set C++17 standard
-set(CMAKE_CXX_STANDARD 17)
+# Set C++26 standard
+set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
