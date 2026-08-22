@@ -66,7 +66,7 @@ All classes follow RAII principles - they acquire resources in constructors and 
 ### Dependencies
 
 **Required:**
-- C++26 compiler (GCC 14+, Clang 17+, or current Visual Studio 2022)
+- C++26 compiler (GCC 14+, Clang 17+, or current Visual Studio 2022 — MSVC builds with `/std:c++latest` since it has no dedicated C++26 flag yet)
 - CMake 3.25+
 - A GPU driver with OpenGL 4.6 core profile support (Mesa 20+, NVIDIA 418+, or any recent Windows driver)
 
