@@ -3,12 +3,11 @@
 
 echo "Installing OpenGL development dependencies..."
 
+# Keep this list in sync with .github/workflows/build.yml
 packages=(
-    "libxrandr-dev"
-    "libxinerama-dev"
-    "libxcursor-dev"
-    "libxi-dev"
-    "libxext-dev"
+    "xorg-dev"
+    "libwayland-dev"
+    "libxkbcommon-dev"
     "libgl1-mesa-dev"
 )
 
